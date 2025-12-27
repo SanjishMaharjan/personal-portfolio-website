@@ -7,33 +7,73 @@ import Skills from "@/components/skills"
 import Contact from "@/components/contact"
 import Navigation from "@/components/navigation"
 import { useState } from "react"
+import { motion } from "framer-motion"
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("hero")
+
+  const bounceVariant = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 300, damping: 20 },
+    },
+  }
 
   return (
     <main className="min-h-screen bg-white">
       <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
 
-      <section id="hero">
+      <motion.section
+        id="hero"
+        variants={bounceVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <Hero setActiveSection={setActiveSection} />
-      </section>
+      </motion.section>
 
-      <section id="about">
+      <motion.section
+        id="about"
+        variants={bounceVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <About />
-      </section>
+      </motion.section>
 
-      <section id="projects">
+      <motion.section
+        id="projects"
+        variants={bounceVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <Projects />
-      </section>
+      </motion.section>
 
-      <section id="skills">
+      <motion.section
+        id="skills"
+        variants={bounceVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <Skills />
-      </section>
+      </motion.section>
 
-      <section id="contact">
+      <motion.section
+        id="contact"
+        variants={bounceVariant}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
         <Contact />
-      </section>
+      </motion.section>
     </main>
   )
 }
