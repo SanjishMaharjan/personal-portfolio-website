@@ -1,0 +1,31 @@
+{
+  "author": "Sanjish Maharjan",
+  "model": "claude-opus-5-5",
+  "windowHours": 26,
+  "maxItemsPerSource": 12,
+  "postsPerRun": 2,
+  "minImportance": 6,
+  "minSourceChars": 280,
+  "maxSourceChars": 12000,
+  "postStatus": "published",
+  "sources": [
+    { "type": "rss", "name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/" },
+    { "type": "rss", "name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml" },
+    { "type": "rss", "name": "OpenAI News", "url": "https://openai.com/news/rss.xml" },
+    { "type": "rss", "name": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml" },
+    { "type": "rss", "name": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/feed/" },
+    { "type": "rss", "name": "NVIDIA Developer Blog", "url": "https://developer.nvidia.com/blog/feed" },
+    { "type": "rss", "name": "Engineering at Meta", "url": "https://engineering.fb.com/feed/" },
+    { "type": "rss", "name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss" },
+    { "type": "rss", "name": "arXiv cs.AI", "url": "https://rss.arxiv.org/rss/cs.AI" },
+    { "type": "rss", "name": "arXiv cs.CV", "url": "https://rss.arxiv.org/rss/cs.CV" },
+    { "type": "rss", "name": "GitHub Blog", "url": "https://github.blog/feed/" },
+    { "type": "rss", "name": "React", "url": "https://react.dev/rss.xml" },
+    { "type": "rss", "name": "Cloudflare Blog", "url": "https://blog.cloudflare.com/rss/" },
+    { "type": "rss", "name": "Kubernetes", "url": "https://kubernetes.io/feed.xml" },
+    { "type": "rss", "name": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/" },
+    { "type": "rss", "name": "MIT Technology Review", "url": "https://www.technologyreview.com/feed/" },
+    { "type": "github", "name": "GitHub", "minStars": 50, "enabled": false },
+    { "type": "hackernews", "name": "Hacker News", "enabled": true }
+  ]
+}
