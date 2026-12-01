@@ -1,0 +1,58 @@
+name: Daily blog drafts
+
+on:
+  schedule:
+    - cron: "15 1 * * *" # 07:00 in Kathmandu
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-blog
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.8.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Discover and draft
+        run: pnpm blog:generate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_BODY_FILE: ${{ runner.temp }}/pr-body.md
+
+      - name: Check the site still builds
+        run: pnpm build
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_BODY_FILE: ${{ runner.temp }}/pr-body.md
+        run: |
+          git add content/posts
+          if git diff --cached --quiet; then
+            echo "Nothing new today."
+            exit 0
+          fi
+          day="$(date -u +%F)"
+          branch="blog/${day}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Blog drafts for ${day}"
+          git push origin "$branch"
+          gh pr create --title "Blog drafts for ${day}" --body-file "$PR_BODY_FILE" --base "${GITHUB_REF_NAME}" --head "$branch"

@@ -1,50 +1,43 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist_Mono, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { ThemeProvider } from "@/components/theme-provider"
+import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
+import { site } from "@/lib/site"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" })
+const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-source-serif" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 export const metadata: Metadata = {
-  title: "Portfolio | Sanjish Maharjan",
-  description: "Modern developer portfolio with terminal-inspired design",
-    icons: {
-    icon: "/brackets.png",        // regular favicon
-    apple: "/brackets.png",       // for Apple devices
-    shortcut: "/brackets.png",    // shortcut icon
-  },
-
-  // Open Graph (for social previews)
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}, ${site.role}`, template: `%s | ${site.name}` },
+  description: site.description,
+  icons: { icon: "/brackets.png", apple: "/brackets.png", shortcut: "/brackets.png" },
   openGraph: {
-    title: "Portfolio | Sanjish Maharjan",
-    description: "Modern developer portfolio with terminal-inspired design",
-    url: "https://sanjishmaharjan.com.np",
-    siteName: "Sanjish Maharjan Portfolio",
-    images: [
-      {
-        url: "/brackets.png",  
-        width: 1200,
-        height: 630,
-        alt: "Sanjish Maharjan Portfolio Preview",
-      },
-    ],
+    title: `${site.name}, ${site.role}`,
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: "en_US",
     type: "website",
   },
-
+  twitter: { card: "summary_large_image", creator: "@sanjishmaharjan" },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="font-sans bg-background text-foreground">
-        {children}
+    <html lang="en" suppressHydrationWarning className={`${grotesk.variable} ${serif.variable} ${mono.variable}`}>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a href="#content" className="skip-link">Skip to content</a>
+          <SiteHeader />
+          <main id="content" tabIndex={-1}>{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
