@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import "katex/dist/katex.min.css"
 import { Cover } from "@/components/blog/cover"
-import { PostMetaLine } from "@/components/blog/post-list"
+import { PostCard, PostMetaLine } from "@/components/blog/post-list"
 import { Share } from "@/components/blog/share"
 import { formatDate } from "@/lib/blog/format"
 import { renderMarkdown } from "@/lib/blog/markdown"
@@ -52,6 +52,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <article className="wrap py-12 md:py-16">
+      <div className="progress" aria-hidden />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(article) }} />
       <header className="max-w-[52rem]">
         <PostMetaLine post={post} />
@@ -65,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
           <p className="mt-3 max-w-[42rem] text-[0.9375rem] text-muted">This article was drafted with AI from the sources listed at the end.</p>
         )}
       </header>
-      <Cover slug={post.slug} src={post.cover} className="mt-10 max-h-[26rem]" />
+      <div className="mt-10 overflow-hidden rounded-xl border"><Cover slug={post.slug} src={post.cover} className="max-h-[26rem]" /></div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between">
         {toc.length > 1 && (
@@ -107,13 +108,8 @@ export default async function ArticlePage({ params }: Props) {
       {related.length > 0 && (
         <section className="mt-16 border-t pt-8">
           <h2 className="section-title">Related articles</h2>
-          <div className="mt-6 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <div key={p.slug}>
-                <Cover slug={p.slug} src={p.cover} />
-                <h3 className="mt-4 text-lg font-bold leading-snug"><Link href={`/blog/${p.slug}`} className="headline-link">{p.title}</Link></h3>
-              </div>
-            ))}
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => <PostCard key={p.slug} post={p} />)}
           </div>
         </section>
       )}

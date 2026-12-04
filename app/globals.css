@@ -109,3 +109,37 @@
   .shiki, .shiki span { color: var(--shiki-light); }
   .dark .shiki, .dark .shiki span { color: var(--shiki-dark); }
 }
+
+/* Motion and surfaces */
+:root { --card: #ffffff; }
+.dark { --card: #151920; }
+
+@layer components {
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .card-link:hover { border-color: color-mix(in oklab, var(--accent) 55%, var(--line)); transform: translateY(-3px); box-shadow: 0 12px 32px -18px color-mix(in oklab, var(--accent) 45%, transparent); }
+  .card .cover-zoom { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .card-link:hover .cover-zoom { transform: scale(1.04); }
+  .chip { display: inline-flex; align-items: center; font-size: .8125rem; line-height: 1; padding: .375rem .625rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .arrow-link { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; transition: color .15s; }
+  .arrow-link svg { transition: transform .2s; }
+  .arrow-link:hover { color: var(--accent); }
+  .arrow-link:hover svg { transform: translate(2px, -2px); }
+
+  .patch-grid { display: grid; gap: 3px; touch-action: manipulation; }
+  .patch { aspect-ratio: 1; border-radius: 3px; background: var(--accent); transition: opacity .45s cubic-bezier(.2,.7,.2,1), background-color .3s; }
+  .patch[data-query] { background: var(--ink); opacity: 1 !important; }
+
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .patch-in { animation: patch-in .6s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes patch-in { from { opacity: 0; transform: scale(.4); } }
+  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    @keyframes grow { to { transform: scaleX(1); } }
+  }
+}

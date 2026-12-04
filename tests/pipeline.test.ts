@@ -97,3 +97,13 @@ test("contact form rejects bad input, header injection and spam", () => {
   const allow = createRateLimiter(2, 1000)
   assert.deepEqual([allow("a", 0), allow("a", 1), allow("a", 2), allow("b", 2), allow("a", 1500)], [true, true, false, true, true])
 })
+
+test("explains API failures in plain words", async () => {
+  const { default: Anthropic } = await import("@anthropic-ai/sdk")
+  const { explainError } = await import("../scripts/blog/ai.ts")
+  const err = (status: number, message: string) => Anthropic.APIError.generate(status, { error: { message } }, message, new Headers())
+  assert.match(explainError(err(401, "invalid x-api-key")), /key was rejected/)
+  assert.match(explainError(err(400, "Your credit balance is too low")), /out of credit/)
+  assert.match(explainError(err(404, "model: nope")), /model .* not found/)
+  assert.match(explainError(new Error("boom")), /boom/)
+})
