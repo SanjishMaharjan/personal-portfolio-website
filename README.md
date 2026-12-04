@@ -19,13 +19,17 @@ Copy `.env.example` to `.env.local` for the contact form.
 
 ## Daily blog drafts
 
-`.github/workflows/daily-blog.yml` runs each day. It reads the sources in `content/blog.config.json`, asks Claude to filter, categorise and rank them, drafts the top articles, and opens a pull request. Merging it publishes them.
+`.github/workflows/daily-blog.yml` runs each day. It reads the sources in `content/blog.config.json`, asks an AI model to filter, categorise and rank them, drafts the top articles, and opens a pull request. Merging it publishes them.
 
-To turn it on:
+It uses Google Gemini's free tier by default. To turn it on:
 
-1. Add an `ANTHROPIC_API_KEY` repository secret.
-2. In Settings, Actions, General, allow GitHub Actions to create pull requests.
-3. Merge this workflow to the default branch. Scheduled workflows only run from there.
+1. Create a free API key at https://aistudio.google.com/apikey.
+2. Add it as a repository secret named `GEMINI_API_KEY` (Settings, Secrets and variables, Actions).
+3. In Settings, Actions, General, allow GitHub Actions to create pull requests.
+
+Google may use free-tier prompts and responses to improve its products; the prompts here contain only public feed text.
+
+To use Claude instead, set `"provider": "anthropic"` and a Claude `model` in the config, and add an `ANTHROPIC_API_KEY` secret from an account with credit.
 
 Preview what it would read, with no AI calls: `pnpm blog:generate --dry-run`.
 

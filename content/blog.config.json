@@ -1,6 +1,8 @@
 {
   "author": "Sanjish Maharjan",
-  "model": "claude-opus-5-5",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "fallbackModels": ["gemini-4-hydrogen", "gemini-3.5-flash-lite"],
   "windowHours": 26,
   "maxItemsPerSource": 12,
   "postsPerRun": 2,

@@ -1,5 +1,5 @@
 import fs from "node:fs"
-import { createAi, explainError } from "./ai.ts"
+import { anthropicAsk, createAi, explainError, geminiAsk } from "./ai.ts"
 import { loadConfig } from "./config.ts"
 import { discover } from "./discover.ts"
 import { run } from "./pipeline.ts"
@@ -27,11 +27,13 @@ const fail = (message: string): never => {
   process.exit(1)
 }
 
-if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
-  fail("ANTHROPIC_API_KEY is not set. Add it in the repository under Settings, Secrets and variables, Actions.")
-}
+const keyName = config.provider === "gemini" ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY"
+const apiKey = process.env[keyName] ?? (config.provider === "anthropic" ? process.env.ANTHROPIC_AUTH_TOKEN : undefined)
+if (!apiKey) fail(`${keyName} is not set. Add it in the repository under Settings, Secrets and variables, Actions.`)
 
-const result = await run({ items, ai: createAi(config.model), config, dir: "content/posts", now }).catch((error) => fail(explainError(error)))
+const ask = config.provider === "gemini" ? geminiAsk([config.model, ...config.fallbackModels], { apiKey: apiKey! }) : anthropicAsk(config.model)
+console.log(`Using ${config.provider} (${[config.model, ...config.fallbackModels].join(", ")})`)
+const result = await run({ items, ai: createAi(ask), config, dir: "content/posts", now }).catch((error) => fail(explainError(error)))
 console.log(result.log.join("\n"))
 console.log(`Wrote ${result.written.length} articles`)
 

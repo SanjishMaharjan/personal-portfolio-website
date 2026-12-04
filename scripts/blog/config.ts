@@ -5,7 +5,10 @@ const base = { name: z.string(), enabled: z.boolean().default(true) }
 
 export const configSchema = z.object({
   author: z.string(),
+  provider: z.enum(["gemini", "anthropic"]).default("gemini"),
   model: z.string(),
+  /** Gemini only: tried in order when the model above is rate limited or unavailable. */
+  fallbackModels: z.array(z.string()).default([]),
   windowHours: z.number().positive(),
   maxItemsPerSource: z.number().int().positive(),
   postsPerRun: z.number().int().positive().max(10),
