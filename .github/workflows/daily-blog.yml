@@ -31,6 +31,7 @@ jobs:
       - name: Discover and draft
         run: pnpm blog:generate
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           PR_BODY_FILE: ${{ runner.temp }}/pr-body.md

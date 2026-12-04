@@ -10,6 +10,8 @@ import { loadConfig } from "../scripts/blog/config.ts"
 import { cleanUrl, isRecent } from "../scripts/blog/discover.ts"
 import { parseFeed, toText, type Item } from "../scripts/blog/feed.ts"
 import { run, select } from "../scripts/blog/pipeline.ts"
+import { createAi, geminiAsk, GeminiError, explainError as explain } from "../scripts/blog/ai.ts"
+import * as z4 from "zod/v4"
 
 const now = new Date("2026-12-01T02:00:00Z")
 const config = { ...loadConfig(), postsPerRun: 2, minImportance: 6, minSourceChars: 10, postStatus: "published" as const }
@@ -106,4 +108,72 @@ test("explains API failures in plain words", async () => {
   assert.match(explainError(err(400, "Your credit balance is too low")), /out of credit/)
   assert.match(explainError(err(404, "model: nope")), /model .* not found/)
   assert.match(explainError(new Error("boom")), /boom/)
+})
+
+const geminiReply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+const ok = (data: unknown) => geminiReply({ candidates: [{ finishReason: "STOP", content: { parts: [{ text: "thinking", thought: true }, { text: JSON.stringify(data) }] } }] })
+const limited = (delay = "2s") => geminiReply({ error: { code: 429, status: "RESOURCE_EXHAUSTED", message: "quota", details: [{ "@type": "type.googleapis.com/google.rpc.RetryInfo", retryDelay: delay }] } }, 429)
+const schema = z4.object({ answer: z4.string() })
+
+test("gemini sends a JSON schema request and ignores thought parts", async () => {
+  let sent: { url: string; body: any; key: string | null } | undefined
+  const ask = geminiAsk(["m1"], { apiKey: "k", fetch: async (url, init) => {
+    sent = { url: String(url), body: JSON.parse(String(init!.body)), key: new Headers(init!.headers).get("x-goog-api-key") }
+    return ok({ answer: "yes" })
+  } })
+  assert.deepEqual(await ask(schema, "sys", "user"), { answer: "yes" })
+  assert.equal(sent!.url, "https://generativelanguage.googleapis.com/v1beta/models/m1:generateContent")
+  assert.equal(sent!.key, "k")
+  assert.equal(sent!.body.generationConfig.responseMimeType, "application/json")
+  assert.equal(sent!.body.generationConfig.responseJsonSchema.type, "object")
+  assert.equal(sent!.body.generationConfig.responseJsonSchema.$schema, undefined)
+  assert.equal(sent!.body.systemInstruction.parts[0].text, "sys")
+})
+
+test("gemini waits out a short limit, then moves to the next model", async () => {
+  const calls: string[] = []
+  const waits: number[] = []
+  const replies: Record<string, Response[]> = { m1: [limited(), limited(), limited()], m2: [ok({ answer: "from m2" })] }
+  const ask = geminiAsk(["m1", "m2"], { apiKey: "k", sleep: async (ms) => { waits.push(ms) }, fetch: async (url) => {
+    const model = String(url).match(/models\/(.*):/)![1]
+    calls.push(model)
+    return replies[model].shift()!
+  } })
+  assert.deepEqual(await ask(schema, "s", "u"), { answer: "from m2" })
+  assert.deepEqual(calls, ["m1", "m1", "m1", "m2"])
+  assert.deepEqual(waits, [2000, 2000])
+})
+
+test("gemini skips a long wait and reports an exhausted quota", async () => {
+  const ask = geminiAsk(["m1"], { apiKey: "k", sleep: async () => assert.fail("should not wait"), fetch: async () => limited("3600s") })
+  await assert.rejects(ask(schema, "s", "u"), (e) => e instanceof GeminiError && /free-tier limit/.test(explain(e)))
+})
+
+test("gemini stops at once on a bad key and explains it", async () => {
+  let calls = 0
+  const ask = geminiAsk(["m1", "m2"], { apiKey: "bad", fetch: async () => {
+    calls++
+    return geminiReply({ error: { code: 400, status: "INVALID_ARGUMENT", message: "API key not valid.", details: [{ "@type": "type.googleapis.com/google.rpc.ErrorInfo", reason: "API_KEY_INVALID" }] } }, 400)
+  } })
+  await assert.rejects(ask(schema, "s", "u"), (e) => /GEMINI_API_KEY secret/.test(explain(e)))
+  assert.equal(calls, 1)
+})
+
+test("gemini reports blocked and truncated answers", async () => {
+  const blocked = geminiAsk(["m1"], { apiKey: "k", fetch: async () => geminiReply({ promptFeedback: { blockReason: "SAFETY" } }) })
+  await assert.rejects(blocked(schema, "s", "u"), /blocked the request: SAFETY/)
+  const cut = geminiAsk(["m1"], { apiKey: "k", fetch: async () => geminiReply({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text: "{" }] } }] }) })
+  await assert.rejects(cut(schema, "s", "u"), /stopped early: MAX_TOKENS/)
+})
+
+test("triage sends sources in batches and joins the results", async () => {
+  const sizes: number[] = []
+  const ai = createAi(async (_schema, _system, user) => {
+    const ids = [...user.matchAll(/<source id="([^"]+)">/g)].map((m) => m[1])
+    sizes.push(ids.length)
+    return { items: ids.map((id) => triage(id, 5)) } as never
+  })
+  const result = await ai.triage(Array.from({ length: 45 }, (_, n) => item(`item-${n}`)))
+  assert.deepEqual(sizes, [20, 20, 5])
+  assert.equal(result.length, 45)
 })
