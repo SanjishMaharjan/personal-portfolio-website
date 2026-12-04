@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { PostRow } from "@/components/blog/post-list"
+import { PostCard } from "@/components/blog/post-list"
 import type { PostSummary } from "@/lib/blog/posts"
 import { categoryName } from "@/lib/blog/schema"
 
@@ -40,7 +40,7 @@ export function Explorer({ posts, tags }: { posts: PostSummary[]; tags: string[]
         </div>
       </div>
       <p role="status" className="sr-only">{matches.length} articles</p>
-      {matches.slice(0, shown).map((p) => <PostRow key={p.slug} post={p} />)}
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">{matches.slice(0, shown).map((p) => <PostCard key={p.slug} post={p} />)}</div>
       {matches.length === 0 && (
         <div className="py-12">
           <p className="text-lg">No articles match your search.</p>

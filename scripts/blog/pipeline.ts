@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { postMetaSchema, serializePost, slugify } from "../../lib/blog/schema.ts"
-import type { Ai, Draft, Triage } from "./ai.ts"
+import { explainError, type Ai, type Draft, type Triage } from "./ai.ts"
 import type { Config } from "./config.ts"
 import type { Item } from "./feed.ts"
 
@@ -64,7 +64,7 @@ export async function run({ items, ai, config, dir, now }: { items: Item[]; ai: 
       if (writePost(dir, slug, content)) written.push({ slug, pick })
       else log.push(`Skipped, file already exists: ${slug}`)
     } catch (error) {
-      log.push(`Failed: ${pick.item.title} (${error instanceof Error ? error.message : error})`)
+      log.push(`Failed: ${pick.item.title} (${explainError(error)})`)
     }
   }
   return { written, log }

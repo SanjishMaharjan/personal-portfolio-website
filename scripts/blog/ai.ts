@@ -33,6 +33,21 @@ const untrusted =
 /** Keeps copied text from closing the tag that marks it as untrusted. */
 const fence = (s: string) => s.replace(/<(\/?)source/gi, "‹$1source")
 
+/** Turns an API failure into a sentence that says what to fix. */
+export function explainError(error: unknown): string {
+  if (error instanceof Anthropic.AuthenticationError) return "The Anthropic API key was rejected. Check the ANTHROPIC_API_KEY secret."
+  if (error instanceof Anthropic.PermissionDeniedError) return `The API key may not use this model or feature: ${error.message}`
+  if (error instanceof Anthropic.NotFoundError) return `The model in content/blog.config.json was not found: ${error.message}`
+  if (error instanceof Anthropic.RateLimitError) return "The Anthropic API rate limit was hit. The next run will try again."
+  if (error instanceof Anthropic.BadRequestError) {
+    return /credit balance/i.test(error.message)
+      ? "The Anthropic account is out of credit. Add credit in the Claude Console billing settings."
+      : `The Anthropic API rejected the request: ${error.message}`
+  }
+  if (error instanceof Anthropic.APIError) return `Anthropic API error ${error.status ?? ""}: ${error.message}`.trim()
+  return error instanceof Error ? error.message : String(error)
+}
+
 export type Ai = { triage(items: Item[]): Promise<Triage[]>; draft(item: Item, category: string, maxChars: number): Promise<Draft> }
 
 export function createAi(model: string, client = new Anthropic()): Ai {
