@@ -14,9 +14,18 @@ export const skills: { group: string; items: string[] }[] = [
 
 export const experience = [
   {
+    role: "Mid-Level Developer",
+    company: "Midas Health Services",
+    period: "January 2026 to present",
+    points: [
+      "Build and maintain frontend modules for Midas HIMS, a hospital management system used by hospitals across Nepal.",
+      "Work across patient administration, pharmacy, inventory, investigation, and clinical modules.",
+    ],
+  },
+  {
     role: "Junior Developer",
     company: "Midas Health Services",
-    period: "2024 to present",
+    period: "2024 to December 2025",
     points: [
       "Build frontend modules for Midas HIMS, a hospital management system used by hospitals across Nepal.",
       "Work across patient administration, pharmacy, inventory, investigation, and clinical modules.",
@@ -50,11 +59,25 @@ export const projects: Project[] = [
     github: "https://github.com/SanjishMaharjan/DefaceLab",
   },
   {
+    name: "DocuMind",
+    description:
+      "Document intelligence for finance teams. It reads uploaded invoices with OCR, extracts fields and line items with Claude, matches every value back to the page as evidence, runs validation and duplicate checks, and gives reviewers an approval workflow with an audit trail and Excel export.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Redis", "OCR", "Claude API"],
+    note: "Private repository",
+  },
+  {
     name: "Healthcare Management Systems",
     description:
       "Midas HIMS, a hospital management system used across Nepal. I work on its patient administration, pharmacy, inventory, investigation, and clinical modules: complex forms, API integrations, and performance.",
     stack: ["React", "TypeScript", "Ant Design", "Redux"],
     note: "Private codebase",
+  },
+  {
+    name: "TapShade",
+    description:
+      "An Android app that runs an action when you triple tap your earbuds: pull down notifications, take a screenshot or photo, start a timer, or read notifications aloud when the phone is locked. Built with no Gradle and no third-party libraries.",
+    stack: ["Android", "Java", "Accessibility services", "Bluetooth"],
+    github: "https://github.com/SanjishMaharjan/tap-shade",
   },
   {
     name: "IT Hub",
