@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import { contactSchema } from "@/lib/contact"
+import { copyText } from "@/components/toast"
+import { site } from "@/lib/site"
 
 type Errors = Partial<Record<string, string[]>>
 const fields = [
@@ -69,7 +71,15 @@ export function ContactForm() {
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <button type="submit" className="btn btn-primary" disabled={sending}>{sending ? "Sending message" : "Send message"}</button>
-      <p role="status" className={status?.ok ? "text-accent" : "text-danger"}>{status?.text}</p>
+      <div role="status">
+        {status && <p className={status.ok ? "text-accent" : "text-danger"}>{status.text}</p>}
+        {status && !status.ok && (
+          <p className="mt-2 text-muted">
+            You can write to <a className="link text-ink" href={`mailto:${site.email}`}>{site.email}</a>{" "}
+            <button type="button" className="link text-sm" onClick={() => copyText(site.email, "Email address copied")}>Copy address</button>
+          </p>
+        )}
+      </div>
     </form>
   )
 }

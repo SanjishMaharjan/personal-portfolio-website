@@ -112,12 +112,16 @@ export default function Home() {
           </div>
           <ProjectStack projects={projects} />
 
-          <h3 className="mt-20 text-lg font-bold">Smaller projects</h3>
-          <ul className="mt-4 border-t">
+          <h3 className="mt-20 text-lg font-bold">More projects</h3>
+          <ul className="mt-4 grid gap-x-10 border-t md:grid-cols-2">
             {moreProjects.map((project) => (
-              <li key={project.name} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b py-4">
-                <span><span className="font-semibold">{project.name}</span> <span className="text-muted">{project.description} in {project.stack.join(", ")}</span></span>
-                <span className="flex gap-5"><ProjectLinks project={project} /></span>
+              <li key={project.name} className="flex flex-col gap-2 border-b py-5">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <span className="font-semibold">{project.name}</span>
+                  <span className="flex gap-4 text-sm"><ProjectLinks project={project} /></span>
+                </span>
+                <span className="text-muted">{project.description}</span>
+                <span className="flex flex-wrap gap-1.5">{project.stack.map((t) => <span key={t} className="chip">{t}</span>)}</span>
               </li>
             ))}
           </ul>

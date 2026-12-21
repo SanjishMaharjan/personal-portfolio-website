@@ -252,6 +252,12 @@
   .art-typing { animation: typing 1.2s ease-in-out infinite; }
   @keyframes typing { 30% { transform: translateY(-4px); opacity: .5; } }
 
+  .art-karaoke { stroke-dasharray: 102; animation: karaoke 3s linear infinite; }
+  @keyframes karaoke { from { stroke-dashoffset: 102; } to { stroke-dashoffset: 0; } }
+  .art-spark { transform-box: fill-box; transform-origin: center; animation: spark 2.4s var(--ease) infinite; }
+  @keyframes spark { 50% { transform: scale(1.35) rotate(45deg); } }
+  .art-blink-slow { animation: blink-slow 2.4s ease-in-out infinite; }
+  @keyframes blink-slow { 50% { opacity: .45; } }
   .rise { animation: rise .9s var(--ease) backwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   @supports (animation-timeline: view()) {
