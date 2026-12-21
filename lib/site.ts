@@ -12,7 +12,7 @@ export const site = {
   twitter: "https://twitter.com/sanjishmaharjan",
   /** Set to a short sentence, e.g. "Open to new roles", to show it in the hero. */
   availability: null as string | null,
-  /** Placeholder images. Replace with real photos (any 4:5 portrait and 4:3 landscape work). */
-  portrait: "/profile/portrait.svg",
+  /** Pixel-art self-portrait (64×80, vector). The candid shot is still a placeholder. */
+  portrait: "/profile/portrait-pixel.svg",
   candid: "/profile/desk.svg",
 }
