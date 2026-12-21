@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist_Mono, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google"
+import { Bricolage_Grotesque, Geist_Mono, Newsreader } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SiteHeader } from "@/components/site-header"
@@ -8,8 +8,8 @@ import { SiteFooter } from "@/components/site-footer"
 import { site } from "@/lib/site"
 import "./globals.css"
 
-const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" })
-const serif = Source_Serif_4({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-source-serif" })
+const grotesk = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-grotesk" })
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-source-serif" })
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
 
 export const metadata: Metadata = {

@@ -19,7 +19,7 @@ export default function BlogPage() {
 
   return (
     <div className="wrap py-12 md:py-16">
-      <h1 className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.04em]">Blog</h1>
+      <h1 className="display text-[clamp(3rem,8vw,6rem)]">Blog</h1>
       <p className="mt-4 max-w-[36rem] font-serif text-xl text-muted">Artificial intelligence, computer science, and the craft of building software.</p>
 
       {!featured ? (
