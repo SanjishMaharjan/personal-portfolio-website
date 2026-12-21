@@ -5,6 +5,10 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { BackToTop } from "@/components/back-to-top"
+import { CommandMenu } from "@/components/command-menu"
+import { Toaster } from "@/components/toast"
+import { getPosts } from "@/lib/blog/posts"
 import { site } from "@/lib/site"
 import "./globals.css"
 
@@ -37,6 +41,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <main id="content" tabIndex={-1}>{children}</main>
           <SiteFooter />
+          <CommandMenu posts={getPosts().map((p) => ({ title: p.title, slug: p.slug }))} />
+          <BackToTop />
+          <Toaster />
         </ThemeProvider>
         <Analytics />
       </body>

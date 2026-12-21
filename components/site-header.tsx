@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { CommandButton } from "@/components/command-menu"
 import { site } from "@/lib/site"
 
 const links = [
@@ -71,6 +72,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-1">
+            <CommandButton />
             <ThemeToggle />
             <Link href="/#contact" className="btn btn-primary hidden min-h-10 px-5 text-sm sm:inline-flex" onClick={close}>Contact me</Link>
             <button
