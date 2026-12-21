@@ -90,7 +90,7 @@ export function PortraitPatches({ src, alt }: { src: string; alt: string }) {
         <img src={src} alt={alt} className="sr-only" />
       </div>
       <figcaption className="mt-4 max-w-[26rem] text-sm text-muted md:sr-only">
-        My photo, split into the patches a Vision Transformer reads. Point at one to see which others it pays attention to.
+        This portrait, split into the patches a Vision Transformer reads. Point at one to see which others it pays attention to.
       </figcaption>
     </figure>
   )
