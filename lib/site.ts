@@ -12,7 +12,7 @@ export const site = {
   twitter: "https://twitter.com/sanjishmaharjan",
   /** Set to a short sentence, e.g. "Open to new roles", to show it in the hero. */
   availability: null as string | null,
-  /** Pixel-art self-portrait (64×80, vector). The candid shot is still a placeholder. */
-  portrait: "/profile/portrait-pixel.svg",
+  /** Vector illustration of a programmer (4:5). The candid shot is still a placeholder. */
+  portrait: "/profile/programmer.svg",
   candid: "/profile/desk.svg",
 }
