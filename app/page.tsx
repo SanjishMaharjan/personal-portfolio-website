@@ -1,12 +1,16 @@
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
-import { Cover } from "@/components/blog/cover"
+import { ArrowUpRight, Brain, Database, Monitor, Server, Wrench } from "lucide-react"
 import { ContactForm } from "@/components/home/contact-form"
+import { CopyEmail } from "@/components/home/copy-email"
+import { Glance } from "@/components/home/glance"
+import { HeroBackdrop } from "@/components/home/hero-backdrop"
+import { ProjectLinks, ProjectStack } from "@/components/home/project-stack"
+import { SpinBadge } from "@/components/home/spin-badge"
 import { PortraitPatches } from "@/components/home/portrait-patches"
 import { Section } from "@/components/home/section"
 import { formatDate } from "@/lib/blog/format"
 import { getPosts } from "@/lib/blog/posts"
-import { about, experience, moreProjects, projects, skills, type Project } from "@/lib/portfolio"
+import { about, experience, moreProjects, projects, skills } from "@/lib/portfolio"
 import { site } from "@/lib/site"
 import { jsonLd } from "@/lib/json-ld"
 
@@ -14,18 +18,17 @@ export const metadata = { alternates: { canonical: "/" } }
 
 const ribbon = ["Frontend engineering", "Hospital software", "Computer vision", "Vision Transformers", "Writing about AI"]
 
-function ProjectLinks({ project }: { project: Project }) {
-  return (
-    <>
-      {project.github && <a className="arrow-link" href={project.github}>GitHub<span className="sr-only"> for {project.name}</span><ArrowUpRight size={16} aria-hidden /></a>}
-      {project.demo && <a className="arrow-link" href={project.demo}>Live demo<span className="sr-only"> of {project.name}</span><ArrowUpRight size={16} aria-hidden /></a>}
-      {project.note && <span className="text-muted">{project.note}</span>}
-    </>
-  )
+const skillIcons: Record<string, typeof Monitor> = {
+  Frontend: Monitor,
+  Backend: Server,
+  Database: Database,
+  "AI and machine learning": Brain,
+  Tools: Wrench,
 }
 
 export default function Home() {
-  const latest = getPosts().slice(0, 4)
+  const posts = getPosts()
+  const latest = posts.slice(0, 4)
   const story = [...experience].reverse()
   const person = {
     "@context": "https://schema.org",
@@ -45,7 +48,8 @@ export default function Home() {
 
       {/* Hero: the name either side of the portrait, a ribbon of what I work on across it. */}
       <section id="top" className="relative overflow-hidden pt-[clamp(2rem,6vw,4.5rem)]">
-        <div className="wrap">
+        <HeroBackdrop />
+        <div className="wrap relative">
           {site.availability && (
             <p className="rise mx-auto mb-8 flex w-fit items-center gap-2 rounded-full border px-3 py-1 text-sm">
               <span className="size-2 rounded-full bg-marigold" aria-hidden />{site.availability}
@@ -59,6 +63,9 @@ export default function Home() {
             </h1>
             <div className="relative z-10 mt-6 w-[min(100%,22rem)] md:mx-auto md:mt-0 md:w-[clamp(15rem,30vw,24rem)]">
               <PortraitPatches src={site.portrait} alt={`Portrait of ${site.name}`} />
+              <div className="absolute -left-16 -top-10 z-20 hidden md:block lg:-left-24">
+                <SpinBadge href="#work" text="Software engineer • Kathmandu • Computer vision • " />
+              </div>
             </div>
           </div>
         </div>
@@ -73,7 +80,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="wrap grid gap-8 pb-[clamp(4rem,9vw,7rem)] pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div className="wrap relative grid gap-8 pb-[clamp(4rem,9vw,7rem)] pt-12 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div className="rise [animation-delay:200ms]">
             <p className="text-lg font-semibold">{site.role} <span className="font-normal text-muted">in {site.location}</span></p>
             <p className="mt-3 max-w-[36rem] font-serif text-[clamp(1.2rem,2vw,1.5rem)] leading-snug text-muted">
@@ -90,6 +97,12 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="glance" className="section border-t pt-[clamp(3rem,6vw,4.5rem)]" aria-label="At a glance">
+        <div className="wrap">
+          <Glance latest={posts[0] ? { title: posts[0].title, slug: posts[0].slug } : undefined} count={posts.length} />
+        </div>
+      </section>
+
       {/* Work: cards stack on top of each other as you scroll. */}
       <section id="work" className="section border-t" aria-labelledby="work-title">
         <div className="wrap">
@@ -97,26 +110,7 @@ export default function Home() {
             <h2 id="work-title" className="section-title">Selected work</h2>
             <p className="text-muted">{projects.length} projects</p>
           </div>
-          <ol className="mt-10 md:mt-14">
-            {projects.map((project, i) => (
-              <li key={project.name} className="stack-card" style={{ ["--i" as string]: i }}>
-                <article className="card grid overflow-hidden md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-                  <div className="flex flex-col p-6 sm:p-9">
-                    <p className="text-sm text-muted"><span className="text-ink">{String(i + 1).padStart(2, "0")}</span> of {String(projects.length).padStart(2, "0")}</p>
-                    <h3 className="display mt-4 text-[clamp(2.25rem,5vw,3.75rem)] leading-[.95]">{project.name}</h3>
-                    <p className="mt-4 max-w-[34rem] text-muted">{project.description}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">{project.stack.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
-                    <p className="mt-auto flex flex-wrap gap-5 pt-8"><ProjectLinks project={project} /></p>
-                  </div>
-                  <div className="order-first min-h-[12rem] overflow-hidden border-b md:order-none md:border-b-0 md:border-l">
-                    {project.image
-                      ? <img src={project.image} alt="" className="h-full w-full object-cover" />
-                      : <Cover slug={project.name} className="h-full md:aspect-auto" />}
-                  </div>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <ProjectStack projects={projects} />
 
           <h3 className="mt-20 text-lg font-bold">Smaller projects</h3>
           <ul className="mt-4 border-t">
@@ -165,8 +159,11 @@ export default function Home() {
       <Section id="skills" title="What I work with">
         <dl>
           {skills.map((s) => (
-            <div key={s.group} className="reveal grid gap-3 border-b py-6 first:pt-0 sm:grid-cols-[12rem_minmax(0,1fr)]">
-              <dt className="font-semibold">{s.group}</dt>
+            <div key={s.group} className="reveal grid gap-3 border-b py-6 first:pt-0 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center">
+              <dt className="flex items-center gap-3 font-semibold">
+                {(() => { const Icon = skillIcons[s.group] ?? Wrench; return <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-accent"><Icon size={18} aria-hidden /></span> })()}
+                {s.group}
+              </dt>
               <dd className="flex flex-wrap gap-2">{s.items.map((item) => <span key={item} className="chip">{item}</span>)}</dd>
             </div>
           ))}
@@ -195,6 +192,7 @@ export default function Home() {
             <h2 id="contact-title" className="display text-[clamp(3rem,9vw,7rem)]">Let&rsquo;s work together.</h2>
             <p className="mt-6 max-w-[30rem] font-serif text-xl text-muted">Have a project, a role, or an idea to talk through? Send me a message and I&rsquo;ll reply by email.</p>
             <a className="mt-8 inline-block break-all text-[clamp(1.25rem,2.6vw,1.75rem)] font-bold underline decoration-marigold decoration-2 underline-offset-[.3em] transition-colors hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a>
+            <div className="mt-4"><CopyEmail email={site.email} /></div>
             <ul className="mt-8 grid grid-cols-2 gap-x-8 gap-y-3 sm:w-fit">
               <li><a className="arrow-link" href={site.github}>GitHub<ArrowUpRight size={16} aria-hidden /></a></li>
               <li><a className="arrow-link" href={site.linkedin}>LinkedIn<ArrowUpRight size={16} aria-hidden /></a></li>
