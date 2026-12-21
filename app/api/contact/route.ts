@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import nodemailer from "nodemailer"
-import { contactSchema, createRateLimiter, escapeHtml, looksLikeSpam } from "@/lib/contact"
+import { contactSchema, createRateLimiter, escapeHtml, explainMailError, looksLikeSpam, normalizeAppPassword } from "@/lib/contact"
 
 const allow = createRateLimiter(5, 10 * 60 * 1000)
 
@@ -28,10 +28,17 @@ export async function POST(req: Request) {
 
   const { name, email, message } = parsed.data
   try {
-    const transporter = nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL_USER, pass: EMAIL_PASS } })
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: EMAIL_USER.trim(), pass: normalizeAppPassword(EMAIL_PASS) },
+      // Fail well inside the serverless time limit instead of hanging.
+      connectionTimeout: 8000,
+      greetingTimeout: 8000,
+      socketTimeout: 10000,
+    })
     await transporter.sendMail({
-      from: { name, address: EMAIL_USER },
-      to: EMAIL_USER,
+      from: { name, address: EMAIL_USER.trim() },
+      to: EMAIL_USER.trim(),
       replyTo: { name, address: email },
       subject: `Portfolio message from ${name}`,
       text: `${name} <${email}>\n\n${message}`,
@@ -39,7 +46,7 @@ export async function POST(req: Request) {
     })
     return NextResponse.json({ success: true, message: "Message sent." })
   } catch (error) {
-    console.error("Contact API error:", error)
+    console.error(`Contact API error: ${explainMailError(error)}`)
     return fail(502, "Your message was not sent. Try again, or email me directly.")
   }
 }

@@ -12,7 +12,7 @@ export function ProjectLinks({ project }: { project: Project }) {
   return (
     <>
       {project.github && <a className="arrow-link" href={project.github}>GitHub<span className="sr-only"> for {project.name}</span><ArrowUpRight size={16} aria-hidden /></a>}
-      {project.demo && <a className="arrow-link" href={project.demo}>Live demo<span className="sr-only"> of {project.name}</span><ArrowUpRight size={16} aria-hidden /></a>}
+      {project.demo && <a className="arrow-link" href={project.demo}>{project.demoLabel ?? "Live demo"}<span className="sr-only"> for {project.name}</span><ArrowUpRight size={16} aria-hidden /></a>}
       {project.note && <span className="text-muted">{project.note}</span>}
     </>
   )

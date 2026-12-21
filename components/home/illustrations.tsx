@@ -184,9 +184,110 @@ function TriviaBot() {
   )
 }
 
+function Lyra() {
+  const lines = [
+    { w: 120, o: .35 }, { w: 150, o: .35 }, { w: 170, o: 1 }, { w: 130, o: .35 }, { w: 110, o: .2 },
+  ]
+  return (
+    <Frame label="Illustration: a phone playing a song with the current lyric line highlighted">
+      <rect x="120" y="24" width="160" height="252" rx="24" className="fill-ink" />
+      <rect x="132" y="40" width="136" height="222" rx="14" className="fill-card" />
+      <rect x="146" y="54" width="44" height="44" rx="8" className="fill-marigold" />
+      <circle cx="168" cy="76" r="12" className="fill-ink" /><circle cx="168" cy="76" r="4" className="fill-marigold" />
+      <line x1="200" y1="66" x2="250" y2="66" className="stroke-ink" strokeWidth="5" />
+      <line x1="200" y1="82" x2="234" y2="82" className="stroke-line" strokeWidth="5" />
+      {lines.map((l, i) => (
+        <g key={i}>
+          {i === 2 && <rect x="140" y={108 + i * 22 - 10} width="120" height="22" rx="6" className="fill-marigold" opacity=".3" />}
+          <line x1="148" y1={108 + i * 22} x2={148 + l.w * .6} y2={108 + i * 22} className={i === 2 ? "stroke-ink art-karaoke" : "stroke-muted"} strokeWidth="5" opacity={l.o} />
+        </g>
+      ))}
+      <line x1="148" y1="226" x2="252" y2="226" className="stroke-line" strokeWidth="4" />
+      <line x1="148" y1="226" x2="196" y2="226" className="stroke-marigold" strokeWidth="4" />
+      <circle cx="196" cy="226" r="5" className="fill-marigold" />
+      <path d="M192 238v14l12-7z" className="fill-ink" />
+      <path d="M168 239v12M180 239l-9 6 9 6zM228 239v12M216 239l9 6-9 6z" className="fill-ink stroke-ink" strokeWidth="2.5" strokeLinejoin="round" />
+      <g className="art-float">
+        <path d="M318 70v48" className="stroke-ink" strokeWidth="3" /><path d="M318 70l26-8v44" className="stroke-ink" strokeWidth="3" />
+        <ellipse cx="310" cy="118" rx="10" ry="8" className="fill-marigold stroke-ink" strokeWidth="2.5" />
+        <ellipse cx="336" cy="106" rx="10" ry="8" className="fill-marigold stroke-ink" strokeWidth="2.5" />
+      </g>
+      <g className="art-float [animation-delay:-3s]">
+        <path d="M66 180v30" className="stroke-ink" strokeWidth="3" /><path d="M66 180q14 4 18 14" className="stroke-ink" strokeWidth="3" />
+        <ellipse cx="58" cy="211" rx="10" ry="8" className="fill-marigold stroke-ink" strokeWidth="2.5" />
+      </g>
+    </Frame>
+  )
+}
+
+function UniFinder() {
+  return (
+    <Frame label="Illustration: professor profiles matched to a CV, with drafted emails waiting to send">
+      {[0, 1, 2].map((i) => (
+        <g key={i} className="art-float" style={{ animationDelay: `${-i * 1.5}s` }}>
+          <rect x="34" y={40 + i * 76} width="124" height="60" rx="12" className="fill-card stroke-ink" strokeWidth="2" />
+          <circle cx="60" cy={70 + i * 76} r="13" className={i === 1 ? "fill-marigold" : "fill-surface"} />
+          <path d={`M52 ${80 + i * 76}c3-7 13-7 16 0`} className="stroke-ink" strokeWidth="2" />
+          <circle cx="60" cy={66 + i * 76} r="4.5" className="fill-ink" />
+          <line x1="82" y1={62 + i * 76} x2="142" y2={62 + i * 76} className="stroke-ink" strokeWidth="4" />
+          <line x1="82" y1={76 + i * 76} x2={126 - i * 8} y2={76 + i * 76} className="stroke-line" strokeWidth="4" />
+        </g>
+      ))}
+      <path d="M158 146c30 0 30-10 56-10" className="art-dash stroke-marigold" strokeWidth="2.5" />
+      <g transform="translate(214 70)">
+        <rect width="150" height="160" rx="14" className="fill-card stroke-ink" strokeWidth="3" />
+        <rect x="16" y="16" width="118" height="12" rx="6" className="fill-surface" />
+        {[44, 60, 76, 92, 108].map((y, i) => <line key={y} x1="16" y1={y} x2={i === 4 ? 80 : 134 - (i % 2) * 18} y2={y} className="stroke-line" strokeWidth="5" />)}
+        <rect x="16" y="124" width="70" height="22" rx="11" className="fill-ink" />
+        <path d="M30 135l7 0M40 131l6 4-6 4" className="stroke-paper" strokeWidth="2" />
+        <text x="54" y="139" className="fill-paper" fontSize="10" fontWeight="700">Send</text>
+        <g transform="translate(124 136)">
+          <path d="M0-10L2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5z" className="art-spark fill-marigold" />
+        </g>
+      </g>
+      <g transform="translate(316 34)">
+        <rect width="52" height="34" rx="5" className="fill-marigold stroke-ink" strokeWidth="2" />
+        <path d="M2 3l24 17 24-17" className="stroke-ink" strokeWidth="2" />
+      </g>
+    </Frame>
+  )
+}
+
+function StudyDigest() {
+  return (
+    <Frame label="Illustration: a news digest page with stories tagged new, built from RSS feeds">
+      <g transform="translate(46 54)">
+        <circle r="34" className="fill-marigold" />
+        <circle cx="-12" cy="12" r="5" className="fill-ink" />
+        <path d="M-17-6a24 24 0 0 1 24 24M-17-20a38 38 0 0 1 38 38" className="stroke-ink" strokeWidth="5" />
+      </g>
+      <path d="M84 70c30 0 40 20 62 20" className="art-dash stroke-ink" strokeWidth="2" opacity=".6" />
+      <rect x="146" y="30" width="220" height="244" rx="14" className="fill-card stroke-ink" strokeWidth="3" />
+      <text x="166" y="62" className="fill-ink" fontSize="18" fontWeight="800">StudyDigest</text>
+      <line x1="166" y1="74" x2="346" y2="74" className="stroke-ink" strokeWidth="2" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(166 ${90 + i * 44})`}>
+          {i < 2 && <rect width="38" height="16" rx="8" className="fill-marigold art-blink-slow" style={{ animationDelay: `${i * .4}s` }} />}
+          {i < 2 && <text x="19" y="12" textAnchor="middle" className="fill-ink" fontSize="9" fontWeight="800">NEW</text>}
+          <line x1={i < 2 ? 46 : 0} y1="8" x2="180" y2="8" className="stroke-ink" strokeWidth="5" />
+          <line x1="0" y1="26" x2={140 - i * 14} y2="26" className="stroke-line" strokeWidth="5" />
+        </g>
+      ))}
+      <g className="art-float">
+        <rect x="40" y="170" width="84" height="64" rx="10" className="fill-card stroke-ink" strokeWidth="2" />
+        <text x="82" y="196" textAnchor="middle" className="fill-muted" fontSize="10" fontWeight="600">Every day</text>
+        <text x="82" y="220" textAnchor="middle" className="fill-ink" fontSize="18" fontWeight="800">07:00</text>
+      </g>
+    </Frame>
+  )
+}
+
 const art: Record<string, () => ReactNode> = {
   DeFaceLab,
   DocuMind,
+  Lyra,
+  "Uni Finder": UniFinder,
+  StudyDigest,
   "Healthcare Management Systems": Hospital,
   TapShade,
   "IT Hub": ITHub,

@@ -177,3 +177,11 @@ test("triage sends sources in batches and joins the results", async () => {
   assert.deepEqual(sizes, [20, 20, 5])
   assert.equal(result.length, 45)
 })
+
+test("contact mail helpers explain Gmail failures and accept spaced App Passwords", async () => {
+  const { explainMailError, normalizeAppPassword } = await import("../lib/contact.ts")
+  assert.equal(normalizeAppPassword(" abcd efgh\tijkl mnop "), "abcdefghijklmnop")
+  assert.match(explainMailError({ code: "EAUTH", responseCode: 535, response: "535-5.7.8 Username and Password not accepted" }), /App Password/)
+  assert.match(explainMailError({ code: "EDNS", message: "getaddrinfo ENOTFOUND smtp.gmail.com" }), /Could not reach smtp\.gmail\.com/)
+  assert.match(explainMailError(undefined), /no details/)
+})

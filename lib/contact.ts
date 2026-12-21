@@ -30,3 +30,18 @@ export function createRateLimiter(limit: number, windowMs: number) {
     return true
   }
 }
+
+/** Google shows App Passwords in four groups ("abcd efgh ijkl mnop"); SMTP wants them without spaces. */
+export const normalizeAppPassword = (pass: string) => pass.replace(/\s+/g, "")
+
+/** Turn a nodemailer failure into one line that says what to fix, for the server log. */
+export function explainMailError(error: unknown) {
+  const e = (error ?? {}) as { code?: string; responseCode?: number; response?: string; message?: string }
+  const detail = [e.code, e.responseCode, e.response ?? e.message].filter(Boolean).join(" ")
+  if (e.code === "EAUTH" || e.responseCode === 535 || e.responseCode === 534)
+    return `Gmail rejected the login for EMAIL_USER. Set EMAIL_PASS to a Google App Password (Google Account > Security > 2-Step Verification > App passwords) and redeploy. (${detail})`
+  if (e.code === "ETIMEDOUT" || e.code === "ECONNECTION" || e.code === "EDNS" || e.code === "ESOCKET")
+    return `Could not reach smtp.gmail.com from the server. (${detail})`
+  if (e.code === "EENVELOPE") return `Gmail refused the sender or recipient address. (${detail})`
+  return `Sending failed. (${detail || "no details"})`
+}

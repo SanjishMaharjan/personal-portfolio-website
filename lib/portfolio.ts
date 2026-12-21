@@ -46,6 +46,8 @@ export type Project = {
   stack: string[]
   github?: string
   demo?: string
+  /** Text for the demo link, when "Live demo" does not fit (an app download, for example). */
+  demoLabel?: string
   image?: string
   note?: string
 }
@@ -66,11 +68,35 @@ export const projects: Project[] = [
     note: "Private repository",
   },
   {
+    name: "Lyra",
+    description:
+      "An Android music player for the songs already on your phone. It finds synced lyrics for the whole library and highlights each line as it is sung, with background playback, a queue, crossfade and a sleep timer.",
+    stack: ["React Native", "Expo", "TypeScript", "LRCLIB"],
+    github: "https://github.com/SanjishMaharjan/lyra-music-player",
+    demo: "https://github.com/SanjishMaharjan/lyra-music-player/releases/latest",
+    demoLabel: "Download APK",
+  },
+  {
+    name: "Uni Finder",
+    description:
+      "Finds professors by research topic, drafts tailored research and teaching assistant emails with Claude from your CV, and sends them from your Gmail. Sending starts paused, so every draft can be checked first.",
+    stack: ["Python", "FastAPI", "Claude API", "Jinja"],
+    note: "Private repository",
+  },
+  {
     name: "Healthcare Management Systems",
     description:
       "Midas HIMS, a hospital management system used across Nepal. I work on its patient administration, pharmacy, inventory, investigation, and clinical modules: complex forms, API integrations, and performance.",
     stack: ["React", "TypeScript", "Ant Design", "Redux"],
     note: "Private codebase",
+  },
+  {
+    name: "StudyDigest",
+    description:
+      "A daily digest of news, scholarships and rule changes for international students. It reads live RSS feeds, tags each story, marks what is new since the last run, and rebuilds every morning with GitHub Actions and Vercel.",
+    stack: ["Python", "RSS", "GitHub Actions", "Vercel"],
+    demo: "https://studydigest-sigma.vercel.app",
+    note: "Private repository",
   },
   {
     name: "TapShade",
@@ -95,6 +121,42 @@ export const projects: Project[] = [
 ]
 
 export const moreProjects: Project[] = [
+  {
+    name: "Lyrics Finder",
+    description: "Android app that saves synced lyrics next to your songs",
+    stack: ["React Native", "Expo"],
+    github: "https://github.com/SanjishMaharjan/lyrics-finder",
+  },
+  {
+    name: "Go job scraper",
+    description: "Concurrent scraper for Nepali job boards",
+    stack: ["Go", "goroutines"],
+    github: "https://github.com/SanjishMaharjan/go-concurrent-job-scrapper",
+  },
+  {
+    name: "HomeHub",
+    description: "Real estate buyer portal with JWT sign-in and favourites",
+    stack: ["React", "Express", "PostgreSQL", "Drizzle"],
+    github: "https://github.com/SanjishMaharjan/Buyer-portal-full-stack",
+  },
+  {
+    name: "FlowCode",
+    description: "Flowchart editor that turns diagrams into code",
+    stack: ["React Flow", "TypeScript"],
+    github: "https://github.com/SanjishMaharjan/FlowCoder",
+  },
+  {
+    name: "Paint app",
+    description: "Browser drawing app with shapes, pen, eraser and PNG export",
+    stack: ["React", "TypeScript", "Canvas"],
+    github: "https://github.com/SanjishMaharjan/PaintJS",
+  },
+  {
+    name: "Link shortener",
+    description: "URL shortening service",
+    stack: ["Go", "Fiber", "PostgreSQL", "Redis"],
+    note: "Private repository",
+  },
   {
     name: "Auto Form Filler",
     description: "Browser extension",
