@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Placeholder photo of a desk setup">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3442"/><stop offset="1" stop-color="#1A2029"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0B24A"/><stop offset="1" stop-color="#C77A12"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#w)"/>
+  <rect x="0" y="640" width="1200" height="260" fill="#3A2C20"/>
+  <rect x="300" y="200" width="600" height="380" rx="18" fill="#0F1318"/>
+  <rect x="322" y="222" width="556" height="336" rx="6" fill="url(#s)" opacity=".9"/>
+  <g fill="#13171D" opacity=".55">
+    <rect x="352" y="260" width="220" height="16" rx="8"/><rect x="352" y="296" width="320" height="16" rx="8"/>
+    <rect x="382" y="332" width="260" height="16" rx="8"/><rect x="382" y="368" width="180" height="16" rx="8"/>
+    <rect x="352" y="404" width="290" height="16" rx="8"/><rect x="352" y="440" width="140" height="16" rx="8"/>
+  </g>
+  <rect x="570" y="580" width="60" height="70" fill="#0F1318"/>
+  <rect x="480" y="640" width="240" height="14" rx="7" fill="#0F1318"/>
+  <rect x="380" y="700" width="380" height="40" rx="10" fill="#1A2029"/>
+  <circle cx="900" cy="700" r="46" fill="#ECEDE7"/><circle cx="900" cy="700" r="32" fill="#6B3F18"/>
+  <path d="M140 640v-120c0-40 70-40 70 0v120z" fill="#3F6B4A"/><path d="M175 520c-60-60-40-140 0-170 40 30 60 110 0 170z" fill="#5C9467"/>
+</svg>
