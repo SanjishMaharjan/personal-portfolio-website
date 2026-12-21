@@ -62,7 +62,7 @@ export default function Home() {
               <span className="block">{rest.join(" ")}</span>
             </h1>
             <div className="relative z-10 mt-6 w-[min(100%,22rem)] md:mx-auto md:mt-0 md:w-[clamp(15rem,30vw,24rem)]">
-              <PortraitPatches src={site.portrait} alt={`Portrait of ${site.name}`} />
+              <PortraitPatches src={site.portrait} alt={`Pixel-art portrait of ${site.name}`} />
               <div className="absolute -left-16 -top-10 z-20 hidden md:block lg:-left-24">
                 <SpinBadge href="#work" text="Software engineer • Kathmandu • Computer vision • " />
               </div>
