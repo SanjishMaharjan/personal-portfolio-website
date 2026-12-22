@@ -56,15 +56,13 @@ export function PortraitPatches({ src, alt }: { src: string; alt: string }) {
     setQuery(i)
   }
 
+  // One image, drawn once. The patches are a light grid of veils laid over it,
+  // so the browser never repaints the illustration per patch.
   return (
     <figure className="w-full">
-      <div className="relative">
-        <div
-          className="portrait"
-          style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}
-          onPointerLeave={() => setTouched(false)}
-          aria-hidden
-        >
+      <div className="portrait" onPointerLeave={() => setTouched(false)}>
+        <img src={src} alt={alt} width={800} height={1000} fetchPriority="high" decoding="async" className="portrait-img" />
+        <div className="portrait-grid" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }} aria-hidden>
           {weights.map((w, i) => {
             const x = i % COLS
             const y = Math.floor(i / COLS)
@@ -74,20 +72,13 @@ export function PortraitPatches({ src, alt }: { src: string; alt: string }) {
                 key={i}
                 className="portrait-patch patch-in"
                 data-query={i === query ? "" : undefined}
-                style={{
-                  backgroundImage: `url(${src})`,
-                  backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
-                  backgroundPosition: `${(x / (COLS - 1)) * 100}% ${(y / (ROWS - 1)) * 100}%`,
-                  ["--veil" as string]: (0.72 * (1 - w)).toFixed(2),
-                  animationDelay: `${150 + fromCentre * 70}ms`,
-                }}
+                style={{ ["--veil" as string]: (0.72 * (1 - w)).toFixed(2), animationDelay: `${150 + fromCentre * 70}ms` }}
                 onPointerEnter={() => pick(i)}
                 onPointerDown={() => pick(i)}
               />
             )
           })}
         </div>
-        <img src={src} alt={alt} className="sr-only" />
       </div>
       <figcaption className="mt-4 max-w-[26rem] text-sm text-muted md:sr-only">
         This portrait, split into the patches a Vision Transformer reads. Point at one to see which others it pays attention to.

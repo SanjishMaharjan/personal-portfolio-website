@@ -60,7 +60,7 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
                   ? <img src={project.image} alt="" className="h-full w-full object-cover" />
                   : hasProjectArt(project.name)
                     ? <ProjectArt name={project.name} />
-                    : <Cover slug={project.name} className="h-full md:aspect-auto" />}
+                    : <Cover slug={project.name} keywords={[project.name, project.description, ...project.stack]} className="h-full md:aspect-auto" />}
               </div>
             </article>
           </li>

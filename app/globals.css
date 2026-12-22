@@ -134,10 +134,12 @@
   .mobile-sheet > div { overflow: hidden; }
 
   /* Portrait read as patches */
-  .portrait { display: grid; gap: 3px; touch-action: manipulation; border-radius: 22px; overflow: hidden; }
-  .portrait-patch { position: relative; aspect-ratio: 1; background-repeat: no-repeat; border-radius: 3px; }
-  .portrait-patch::after { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: var(--veil, 0); transition: opacity .55s var(--ease); }
-  .portrait-patch[data-query]::after { opacity: 1; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 6px var(--marigold); background: transparent; }
+  .portrait { position: relative; touch-action: manipulation; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; }
+  .portrait-img { display: block; width: 100%; height: 100%; }
+  .portrait-grid { position: absolute; inset: 0; display: grid; }
+  .portrait-patch { position: relative; box-shadow: inset 0 0 0 1.5px var(--paper); }
+  .portrait-patch::after { content: ""; position: absolute; inset: 1.5px; border-radius: 3px; background: var(--paper); opacity: var(--veil, 0); transition: opacity .55s var(--ease); }
+  .portrait-patch[data-query]::after { opacity: 1; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 5px var(--marigold); background: transparent; }
 
   /* Career ladder */
   .ladder { position: relative; }
@@ -220,8 +222,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* The one orchestrated moment: the portrait assembles patch by patch. */
-  .patch-in { animation: patch-in .8s var(--ease) backwards; }
-  @keyframes patch-in { from { opacity: 0; transform: scale(.55); } }
+  .patch-in::before { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: 0; animation: patch-in .8s var(--ease) backwards; animation-delay: inherit; }
+  @keyframes patch-in { from { opacity: 1; } }
   .ribbon-track { animation: ribbon 38s linear infinite; }
   .ribbon:hover .ribbon-track { animation-play-state: paused; }
   @keyframes ribbon { to { transform: translateX(-50%); } }
