@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
           <p className="mt-3 max-w-[42rem] text-[0.9375rem] text-muted">This article was drafted with AI from the sources listed at the end.</p>
         )}
       </header>
-      <div className="mt-10 overflow-hidden rounded-xl border"><Cover slug={post.slug} src={post.cover} className="max-h-[26rem]" /></div>
+      <div className="mt-10 overflow-hidden rounded-xl border"><Cover slug={post.slug} src={post.cover} category={post.category} keywords={[post.title, ...post.tags]} className="max-h-[26rem]" /></div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between">
         {toc.length > 1 && (

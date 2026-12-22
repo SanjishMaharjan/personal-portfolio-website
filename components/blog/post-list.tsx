@@ -18,7 +18,7 @@ export function PostMetaLine({ post }: { post: PostSummary }) {
 export function FeaturedPost({ post }: { post: PostSummary }) {
   return (
     <article className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-12">
-      <Link href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden className="card card-link block overflow-hidden"><Cover slug={post.slug} src={post.cover} className="cover-zoom" /></Link>
+      <Link href={`/blog/${post.slug}`} tabIndex={-1} aria-hidden className="card card-link block overflow-hidden"><Cover slug={post.slug} src={post.cover} category={post.category} keywords={[post.title, ...post.tags]} className="cover-zoom" /></Link>
       <div>
         <PostMetaLine post={post} />
         <h2 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.08]">
@@ -34,7 +34,7 @@ export function FeaturedPost({ post }: { post: PostSummary }) {
 export function PostCard({ post }: { post: PostSummary }) {
   return (
     <article className="card card-link group relative flex flex-col overflow-hidden">
-      <div className="overflow-hidden border-b"><Cover slug={post.slug} src={post.cover} className="cover-zoom" /></div>
+      <div className="overflow-hidden border-b"><Cover slug={post.slug} src={post.cover} category={post.category} keywords={[post.title, ...post.tags]} className="cover-zoom" /></div>
       <div className="flex grow flex-col p-5">
         <PostMetaLine post={post} />
         <h3 className="mt-2 text-xl font-bold leading-snug">
