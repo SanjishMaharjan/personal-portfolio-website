@@ -62,7 +62,7 @@ export default function Home() {
               <span className="block">{rest.join(" ")}</span>
             </h1>
             <div className="relative z-10 mt-6 w-[min(100%,22rem)] md:mx-auto md:mt-0 md:w-[clamp(15rem,30vw,24rem)]">
-              <PortraitPatches src={site.portrait} alt="Illustration of a programmer in glasses and headphones in front of a code editor" />
+              <PortraitPatches src={site.portrait} alt="Illustration of a programmer with a ponytail, glasses and headphones in front of a code editor" />
               <div className="absolute -left-16 -top-10 z-20 hidden md:block lg:-left-24">
                 <SpinBadge href="#work" text="Software engineer • Kathmandu • Computer vision • " />
               </div>
