@@ -9,7 +9,6 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Backend", items: ["Node.js", "Express", "Python", "FastAPI", "Go", "REST APIs", "GraphQL"] },
   { group: "Database", items: ["PostgreSQL", "MongoDB", "MySQL", "Vector databases"] },
   { group: "AI and machine learning", items: ["Python", "Machine learning", "Deep learning", "Computer vision", "Vision Transformers", "LLM integration", "Prompt engineering", "RAG"] },
-  { group: "Security", items: ["Reverse engineering"] },
   { group: "Tools", items: ["Git", "Docker", "Linux", "CI/CD", "GitHub Actions", "Vercel"] },
 ]
 
